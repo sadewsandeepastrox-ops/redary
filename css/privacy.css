@@ -1,0 +1,75 @@
+/* REDARY — The Tome of Privacy */
+.tome-page {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(180, 76, 255, .28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 90, 30, .18), transparent 70%),
+    #0b0612;
+  min-height: 100vh;
+}
+/* drifting embers & essence motes */
+.void { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.void i { position: absolute; bottom: -20px; width: 6px; height: 6px; border-radius: 50%; background: #ffb060; box-shadow: 0 0 12px #ff8a30; animation: rise 14s linear infinite; opacity: .7; }
+.void i:nth-child(3n) { background: #7fe9ff; box-shadow: 0 0 12px #7fe9ff; width: 4px; height: 4px; }
+.void i:nth-child(1) { left: 6%; animation-delay: -2s; } .void i:nth-child(2) { left: 14%; animation-delay: -9s; animation-duration: 18s; }
+.void i:nth-child(3) { left: 23%; animation-delay: -5s; } .void i:nth-child(4) { left: 31%; animation-delay: -12s; animation-duration: 20s; }
+.void i:nth-child(5) { left: 42%; animation-delay: -1s; } .void i:nth-child(6) { left: 55%; animation-delay: -7s; animation-duration: 16s; }
+.void i:nth-child(7) { left: 63%; animation-delay: -3s; } .void i:nth-child(8) { left: 71%; animation-delay: -11s; }
+.void i:nth-child(9) { left: 79%; animation-delay: -6s; animation-duration: 19s; } .void i:nth-child(10) { left: 86%; animation-delay: -13s; }
+.void i:nth-child(11) { left: 92%; animation-delay: -4s; } .void i:nth-child(12) { left: 97%; animation-delay: -8s; animation-duration: 22s; }
+@keyframes rise { to { transform: translate(40px, -110vh); opacity: 0; } }
+
+.tome-bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: linear-gradient(180deg, rgba(8, 4, 14, .9), rgba(8, 4, 14, 0)); }
+.tome-bar nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; }
+.tome-bar nav a:hover { color: var(--gold); }
+
+.tome-wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 10px 18px 60px; }
+.tome-hero { text-align: center; padding: 30px 0 34px; }
+.tome-hero .seal { width: 120px; height: 120px; margin: 0 auto 8px; filter: drop-shadow(0 0 30px rgba(180, 76, 255, .6)); animation: bob 4s ease-in-out infinite; }
+.tome-hero .k { margin: 0; font-size: 13px; font-weight: 900; letter-spacing: .4em; color: var(--gold); text-transform: uppercase; }
+.tome-hero h1 { margin: 0; font-size: clamp(56px, 11vw, 110px); line-height: 1; font-weight: 900; letter-spacing: .06em; color: var(--red); -webkit-text-stroke: 3px #2a0010; text-shadow: 0 7px 0 var(--red-deep), 0 16px 40px rgba(0, 0, 0, .55); }
+.tome-hero .date { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+/* the glowing rune stone */
+.summary.rune {
+  position: relative; margin: 0 auto 34px; padding: 26px 30px; border-radius: 18px;
+  background: linear-gradient(160deg, #241536, #140a22); border: 1px solid rgba(127, 233, 255, .45);
+  box-shadow: 0 0 40px rgba(127, 233, 255, .15), inset 0 0 30px rgba(127, 233, 255, .06);
+}
+.summary.rune h2 { margin: 0 0 10px; font-size: 20px; color: var(--essence); letter-spacing: .06em; }
+.summary.rune ul { margin: 0; padding-left: 20px; }
+.summary.rune li { margin: 6px 0; color: var(--text); }
+
+/* the parchment scroll */
+.legal.scroll {
+  position: relative; color: #2a1a10; padding: 46px clamp(22px, 6vw, 64px) 54px; border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, .35), transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(120, 70, 20, .25), transparent 55%),
+    linear-gradient(180deg, #f1e2c0, #e6d0a4 60%, #dcc290);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 60px rgba(120, 70, 20, .35);
+}
+.legal.scroll::before, .legal.scroll::after {
+  /* the scroll's wooden rods */
+  content: ""; position: absolute; left: -14px; right: -14px; height: 22px; border-radius: 12px;
+  background: linear-gradient(180deg, #8a5a2a, #5a3414 60%, #3a200a); box-shadow: 0 6px 14px rgba(0, 0, 0, .5);
+}
+.legal.scroll::before { top: -12px; }
+.legal.scroll::after { bottom: -12px; }
+.legal.scroll h2 { margin: 40px 0 10px; font-size: 24px; color: #6a0f22; display: flex; align-items: center; gap: 12px; }
+.legal.scroll h2::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(106, 15, 34, .45), transparent); }
+.legal.scroll h2:first-child { margin-top: 0; }
+.legal.scroll p, .legal.scroll li { color: #3a2614; }
+.legal.scroll b { color: #2a1406; }
+.legal.scroll a { color: #6a2ad0; font-weight: 700; }
+.legal.scroll code { background: rgba(90, 52, 20, .12); padding: 1px 6px; border-radius: 4px; }
+.legal.scroll table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15.5px; }
+.legal.scroll th, .legal.scroll td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(90, 52, 20, .25); vertical-align: top; }
+.legal.scroll th { color: #6a0f22; }
+.legal.scroll .toc { columns: 2; padding-left: 22px; margin: 0; }
+.legal.scroll .toc a { color: #3a2614; text-decoration: none; font-weight: 600; }
+.legal.scroll .toc a:hover { color: #6a0f22; text-decoration: underline; }
+.legal.scroll .placeholder { background: #ffd23f; color: #2a1406; padding: 1px 6px; border-radius: 5px; font-weight: 800; }
+.legal.scroll h2[id] { scroll-margin-top: 80px; }
+
+@media (max-width: 640px) { .legal.scroll .toc { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .void i, .tome-hero .seal { animation: none; } .void { display: none; } }
